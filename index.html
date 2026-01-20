@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LEVEL 10 — Real Product Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.phone {
+  width: 360px;
+  height: 720px;
+  background: linear-gradient(145deg, #0b0b0b, #1a1a1a);
+  border-radius: 36px;
+  padding: 12px;
+  box-shadow:
+    0 0 40px rgba(0, 120, 255, 0.4),
+    inset 0 0 0 2px #1f3cff;
+  position: relative;
+}
+
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  box-shadow: 0 0 30px rgba(0,150,255,0.6);
+  pointer-events: none;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #0a0f2c, #000);
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  color: white;
+}
+
+.notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 22px;
+  background: #000;
+  border-radius: 0 0 14px 14px;
+  opacity: 0.9;
+}
+
+.center {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#brand {
+  top: 18px;
+  font-size: 13px;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
+#hook {
+  top: 26%;
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+#question {
+  top: 16%;
+  font-size: 18px;
+  line-height: 1.4;
+  opacity: 0;
+}
+
+#tease {
+  top: 42%;
+  font-size: 15px;
+  color: #ffd479;
+  opacity: 0;
+}
+
+#steps {
+  top: 52%;
+  font-size: 14px;
+  text-align: left;
+  opacity: 0;
+  line-height: 1.4;
+}
+
+#cta {
+  bottom: 40px;
+  font-size: 15px;
+  color: #6fa8ff;
+  opacity: 0;
+}
+
+.fadeUp {
+  animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="rim"></div>
+  <div class="screen">
+    <div class="notch"></div>
+
+    <div id="brand" class="center">CBTLearning · Real Product Mode</div>
+
+    <div id="hook" class="center">
+      Jawaban bukan yang kamu butuhkan.<br>
+      Cara berpikirnya.
+    </div>
+
+    <div id="question" class="center"></div>
+
+    <div id="tease" class="center"></div>
+
+    <div id="steps" class="center"></div>
+
+    <div id="cta" class="center">
+      🔓 Buka versi lengkap di bio — bukan tebak-tebakan
+    </div>
+
+  </div>
+</div>
+
+<script>
+const items = [
+  {
+    q: "Dalam suatu kelas, 60% lulus Biologi, 45% lulus Kimia, dan 25% lulus keduanya. Berapa persen yang tidak lulus keduanya?",
+    tease: "Kebanyakan orang salah bukan di hitungan — tapi di pemodelan masalah.",
+    steps: [
+      "1. Domain & bahasa soal",
+      "2. Inti kompetensi",
+      "3. Penalaran peserta",
+      "4. Analisa opsi",
+      "5. Audit meta-reasoning",
+      "6. Kalibrasi keyakinan",
+      "7. Insight kunci"
+    ]
+  },
+  {
+    q: "Rata-rata 6 siswa adalah 78. Lima siswa nilainya 70, 75, 80, 82, dan 85. Berapa nilai siswa terakhir?",
+    tease: "Bukan soal aritmetika. Ini soal rekonstruksi informasi.",
+    steps: [
+      "1. Terjemahan struktur data",
+      "2. Relasi antar variabel",
+      "3. Distribusi nilai",
+      "4. Error umum",
+      "5. Koreksi asumsi",
+      "6. Confidence check",
+      "7. Intuisi akhir"
+    ]
+  }
+];
+
+const hookEl = document.getElementById("hook");
+const questionEl = document.getElementById("question");
+const teaseEl = document.getElementById("tease");
+const stepsEl = document.getElementById("steps");
+const ctaEl = document.getElementById("cta");
+
+const item = items[Math.floor(Math.random() * items.length)];
+questionEl.innerHTML = item.q;
+teaseEl.innerHTML = "Cuplikan analisis: " + item.tease;
+stepsEl.innerHTML = "<b>Versi lengkap menganalisis:</b><br>" + item.steps.join("<br>");
+
+setTimeout(() => hookEl.classList.add("fadeUp"), 500);
+setTimeout(() => questionEl.classList.add("fadeUp"), 1800);
+setTimeout(() => teaseEl.classList.add("fadeUp"), 3500);
+setTimeout(() => stepsEl.classList.add("fadeIn"), 5200);
+setTimeout(() => ctaEl.classList.add("fadeIn"), 7500);
+</script>
+
+</body>
+</html>
